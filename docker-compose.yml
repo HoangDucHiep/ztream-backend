@@ -1,0 +1,47 @@
+version: '3.7'
+
+services:
+  db:
+    container_name: postgres
+    image: postgres:15.2
+    restart: always
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DATABASE}
+    ports:
+      - '${POSTGRES_PORT}:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ztream-backend
+  redis:
+    container_name: redis
+    image: redis:5.0
+    restart: always
+    ports:
+      - '${REDIS_PORT}:6379'
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    networks:
+      - ztream-backend
+  redis-insight:
+    container_name: redis-insight
+    image: redis/redisinsight:latest
+    restart: always
+    ports:
+      - '5540:5540'
+    volumes:
+      - redisinsight_data:/data
+    networks:
+      - ztream-backend
+
+volumes:
+  postgres_data:
+  redis_data:
+  redisinsight_data:
+
+networks:
+  ztream-backend:
+    driver: bridge
