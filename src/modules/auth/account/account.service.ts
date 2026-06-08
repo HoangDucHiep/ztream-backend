@@ -1,5 +1,7 @@
 import { PrismaService } from '@/src/core/prisma/prisma.service';
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
+import { CreateUserInput } from './inputs/create-user.input';
+import { hash } from 'argon2';
 
 @Injectable()
 export class AccountService {
@@ -11,7 +13,7 @@ export class AccountService {
     return users;
   }
 
-  /* public async create(input: CreateUserInput) {
+  public async create(input: CreateUserInput) {
     const { username, email, password } = input;
 
     const isUsernameExists = await this.prismaService.user.findUnique({
@@ -44,5 +46,5 @@ export class AccountService {
     });
 
     return true;
-  } */
+  }
 }

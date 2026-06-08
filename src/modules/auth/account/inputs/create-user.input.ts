@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
 import { Field, InputType } from '@nestjs/graphql';
 import {
   IsEmail,
