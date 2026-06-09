@@ -3,6 +3,11 @@ import type { SessionMetadata } from '../types/session-metadata.type';
 import { IS_DEV_ENV } from './is-dev.util';
 import DeviceDetector from 'device-detector-js';
 import { lookup } from 'geoip-lite';
+import countries from 'i18n-iso-countries';
+import enLocale from 'i18n-iso-countries/langs/en.json';
+import type { LocaleData } from 'i18n-iso-countries';
+
+countries.registerLocale(enLocale as LocaleData);
 
 export function getSessionMetadat(
   req: Request,
@@ -24,7 +29,8 @@ export function getSessionMetadat(
 
   return {
     location: {
-      country: location?.country || 'Unknown',
+      country:
+        countries.getName(location?.country as string, 'en') || 'Unknown',
       city: location?.city || 'Unknown',
       latitude: location?.ll[0] || 0,
       longitude: location?.ll[1] || 0,

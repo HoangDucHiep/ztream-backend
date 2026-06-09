@@ -21,6 +21,7 @@
     "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": false,
+    "resolveJsonModule": true,
     "strictPropertyInitialization": false,
     "esModuleInterop": true
     /*     "moduleResolution": "nodenext",

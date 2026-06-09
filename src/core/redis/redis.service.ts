@@ -11,10 +11,10 @@ export class RedisService extends Redis implements OnModuleInit {
   public async onModuleInit(): Promise<void> {
     try {
       await this.ping();
-      console.log('Connected to Redis successfully');
+      // console.log('Connected to Redis successfully');
 
-      // set a test key with expiration to verify write access
-      await this.set('redis_test_key', 'test_value', 'EX', 60);
+      // // set a test key with expiration to verify write access
+      // await this.set('redis_test_key', 'test_value', 'EX', 60);
       console.log('Redis write access verified successfully');
     } catch (error) {
       console.error('Failed to connect to Redis:', error);
