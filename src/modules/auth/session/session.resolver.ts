@@ -1,7 +1,7 @@
 import { Args, Context, Mutation, Resolver } from '@nestjs/graphql';
 import { SessionService } from './session.service';
 import { LoginInput } from './inputs/login.input';
-import type { GqlContext } from '@/src/shared/types/gql-context.types';
+import type { GqlContext } from '@/src/shared/types/gql-context.type';
 import { UserModel } from '../account/models/user.model';
 
 @Resolver('Session')
