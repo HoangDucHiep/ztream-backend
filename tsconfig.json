@@ -23,7 +23,8 @@
     "noFallthroughCasesInSwitch": false,
     "resolveJsonModule": true,
     "strictPropertyInitialization": false,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "jsx": "react"
     /*     "moduleResolution": "nodenext",
     "resolvePackageJsonExports": true,
     "esModuleInterop": true,

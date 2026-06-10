@@ -1,8 +1,8 @@
 import { PrismaService } from '@/src/core/prisma/prisma.service';
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
-  InternalServerErrorException,
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -10,9 +10,11 @@ import { LoginInput } from './inputs/login.input';
 import { verify } from 'argon2';
 import type { Request } from 'express';
 import { ConfigService } from '@nestjs/config';
-import { getSessionMetadat } from '@/src/shared/utils/session-metadata.utils';
+import { getSessionMetadat } from '@/src/shared/utils/session-metadata.util';
 import { RedisService } from '@/src/core/redis/redis.service';
 import session from 'express-session';
+import { destroySession, saveSession } from '@/src/shared/utils/session.util';
+import { VerificationService } from '../verification/verification.service';
 
 @Injectable()
 export class SessionService {
@@ -20,6 +22,7 @@ export class SessionService {
     private readonly prismaService: PrismaService,
     private readonly redisService: RedisService,
     private readonly configService: ConfigService,
+    private readonly verificationService: VerificationService,
   ) {}
 
   public async findByUser(req: Request) {
@@ -94,42 +97,21 @@ export class SessionService {
       throw new UnauthorizedException('Invalid credentials!');
     }
 
+    if (!user.isEmailVerified) {
+      await this.verificationService.sendVerificationToken(user);
+
+      throw new BadRequestException(
+        'Email not verified! A new verification token has been sent to your email.',
+      );
+    }
+
     const metadata = getSessionMetadat(req, userAgent);
 
-    return new Promise((resolve, reject) => {
-      req.session.userId = user.id;
-      req.session.createdAt = new Date();
-      req.session.metadata = metadata;
-
-      req.session.save((err) => {
-        if (err) {
-          console.log(err);
-          return reject(
-            new InternalServerErrorException('Failed to save session!'),
-          );
-        }
-
-        resolve(user);
-      });
-    });
+    return saveSession(req, user, metadata);
   }
 
   public async logout(req: Request) {
-    return new Promise((resolve, reject) => {
-      req.session.destroy((err) => {
-        if (err) {
-          console.log(err);
-          return reject(
-            new InternalServerErrorException('Failed to destroy session!'),
-          );
-        }
-
-        req.res?.clearCookie(
-          this.configService.getOrThrow<string>('SESSION_NAME'),
-        );
-        resolve(true);
-      });
-    });
+    return destroySession(req, this.configService);
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
