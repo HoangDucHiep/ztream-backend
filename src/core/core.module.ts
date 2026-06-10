@@ -9,6 +9,7 @@ import { getGraphQLConfig } from './config/graphql.config';
 import { AccountModule } from '../modules/auth/account/account.module';
 import { RedisModule } from './redis/redis.module';
 import { SessionModule } from '../modules/auth/session/session.module';
+import { VerificationModule } from '../modules/auth/verification/verification.module';
 // import { SessionModule } from '../modules/auth/session/session.module';
 
 @Module({
@@ -27,6 +28,7 @@ import { SessionModule } from '../modules/auth/session/session.module';
     RedisModule,
     AccountModule,
     SessionModule,
+    VerificationModule,
   ],
 })
 export class CoreModule {}
