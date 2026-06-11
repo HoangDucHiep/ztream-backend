@@ -30,7 +30,6 @@ export class MailService {
   ): Promise<any> {
     const domain = this.configService.getOrThrow<string>('ALLOWED_ORIGINS');
     const html = await render(
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-call
       PasswordRecoveryTemplate({ domain, token, metadata }),
     );
 

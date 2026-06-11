@@ -32,7 +32,7 @@ export function VerificationTemplate({
               Confirm Your Email
             </Heading>
             <Text className="text-base text-black">
-              Thank you for registering with Teastream! To confirm your email
+              Thank you for registering with Ztream! To confirm your email
               address, please click the following link:
             </Text>
             <Link
