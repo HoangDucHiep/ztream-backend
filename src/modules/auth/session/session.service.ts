@@ -10,11 +10,11 @@ import { LoginInput } from './inputs/login.input';
 import { verify } from 'argon2';
 import type { Request } from 'express';
 import { ConfigService } from '@nestjs/config';
-import { getSessionMetadat } from '@/src/shared/utils/session-metadata.util';
 import { RedisService } from '@/src/core/redis/redis.service';
 import session from 'express-session';
 import { destroySession, saveSession } from '@/src/shared/utils/session.util';
 import { VerificationService } from '../verification/verification.service';
+import { getSessionMetadata } from '@/src/shared/utils/session-metadata.util';
 
 @Injectable()
 export class SessionService {
@@ -105,7 +105,7 @@ export class SessionService {
       );
     }
 
-    const metadata = getSessionMetadat(req, userAgent);
+    const metadata = getSessionMetadata(req, userAgent);
 
     return saveSession(req, user, metadata);
   }

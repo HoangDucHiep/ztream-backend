@@ -19,7 +19,7 @@ interface VerificationTemplateProps {
 export function VerificationTemplate({
   domain,
   token,
-}: VerificationTemplateProps) {
+}: VerificationTemplateProps): React.ReactNode {
   const verificationLink = `${domain}/account/verify?token=${token}`;
   return (
     <Html>
@@ -47,10 +47,10 @@ export function VerificationTemplate({
               If you have any questions or encounter difficulties, please do not
               hesitate to contact our support service at{' '}
               <Link
-                href="mailto:help@teastream.ru"
+                href="mailto:help@ztream.com"
                 className="text-[#18b9ae] underline"
               >
-                help@teastream.ru
+                help@ztream.com
               </Link>
               .
             </Text>

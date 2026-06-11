@@ -3,7 +3,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { MailService } from '../../libs/mail/mail.service';
 import { VerificationInput } from './inputs/verification.input';
 import { TokenType, User } from '@/prisma/generated';
-import { getSessionMetadat } from '@/src/shared/utils/session-metadata.util';
+import { getSessionMetadata } from '@/src/shared/utils/session-metadata.util';
 import { saveSession } from '@/src/shared/utils/session.util';
 import { Request } from 'express';
 import { generateToken } from '@/src/shared/utils/generate-token.util';
@@ -58,7 +58,7 @@ export class VerificationService {
       },
     });
 
-    const metadata = getSessionMetadat(req, userAgent);
+    const metadata = getSessionMetadata(req, userAgent);
 
     return saveSession(req, user, metadata);
   }

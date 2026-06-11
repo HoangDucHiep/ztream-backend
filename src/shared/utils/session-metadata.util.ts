@@ -5,11 +5,10 @@ import DeviceDetector from 'device-detector-js';
 import { lookup } from 'geoip-lite';
 import countries from 'i18n-iso-countries';
 import enLocale from 'i18n-iso-countries/langs/en.json';
-import type { LocaleData } from 'i18n-iso-countries';
 
-countries.registerLocale(enLocale as LocaleData);
+countries.registerLocale(enLocale);
 
-export function getSessionMetadat(
+export function getSessionMetadata(
   req: Request,
   userAgent: string,
 ): SessionMetadata {

@@ -3,6 +3,8 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { render } from '@react-email/components';
 import { VerificationTemplate } from './templates/verification.template';
+import type { SessionMetadata } from '@/src/shared/types/session-metadata.type';
+import { PasswordRecoveryTemplate } from './templates/password-recovery.template';
 
 @Injectable()
 export class MailService {
@@ -19,6 +21,20 @@ export class MailService {
     const html = await render(VerificationTemplate({ domain, token }));
 
     return await this.sendMail(email, 'Verify your email', html);
+  }
+
+  public async sendPasswordResetToken(
+    email: string,
+    token: string,
+    metadata: SessionMetadata,
+  ): Promise<any> {
+    const domain = this.configService.getOrThrow<string>('ALLOWED_ORIGINS');
+    const html = await render(
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+      PasswordRecoveryTemplate({ domain, token, metadata }),
+    );
+
+    return await this.sendMail(email, 'Reset your password', html);
   }
 
   private async sendMail(

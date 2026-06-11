@@ -11,6 +11,7 @@ import { RedisModule } from './redis/redis.module';
 import { SessionModule } from '../modules/auth/session/session.module';
 import { VerificationModule } from '../modules/auth/verification/verification.module';
 import { MailModule } from '../modules/libs/mail/mail.module';
+import { PasswordRecoveryModule } from '../modules/auth/password-recovery/password-recovery.module';
 // import { SessionModule } from '../modules/auth/session/session.module';
 
 @Module({
@@ -31,6 +32,7 @@ import { MailModule } from '../modules/libs/mail/mail.module';
     SessionModule,
     VerificationModule,
     MailModule,
+    PasswordRecoveryModule,
   ],
 })
 export class CoreModule {}
