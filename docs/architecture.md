@@ -65,7 +65,8 @@ ztream-backend/
     │   │   │   ├── inputs/
     │   │   │   │   └── create-user.input.ts
     │   │   │   └── models/
-    │   │   │       └── user.model.ts
+    │   │   │       ├── user.model.ts
+    │   │   │       └── auth.model.ts
     │   │   ├── session/            # Đăng nhập & quản lý session
     │   │   │   ├── session.module.ts
     │   │   │   ├── session.resolver.ts
@@ -87,6 +88,14 @@ ztream-backend/
     │   │       └── inputs/
     │   │           ├── reset-password.input.ts
     │   │           └── new-password.input.ts
+    │   │   └── totp/                 # TOTP (2FA)
+    │   │       ├── totp.module.ts
+    │   │       ├── totp.resolver.ts
+    │   │       ├── totp.service.ts
+    │   │       ├── inputs/
+    │   │       │   └── enable-totp.input.ts
+    │   │       └── models/
+    │   │           └── totp.model.ts
     │   └── libs/
     │       └── mail/               # Dịch vụ gửi email
     │           ├── mail.module.ts
@@ -164,6 +173,7 @@ sequenceDiagram
 | **SessionModule** | Module | Login, logout, quản lý session |
 | **VerificationModule** | Module | Xác thực email qua token |
 | **PasswordRecoveryModule** | Module | Quên mật khẩu, đặt lại mật khẩu |
+| **TotpModule** | Module | TOTP (2FA) — tạo secret, QR code, kích hoạt |
 
 ## Dependency Injection
 

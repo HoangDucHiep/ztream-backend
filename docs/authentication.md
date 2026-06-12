@@ -84,15 +84,31 @@ sequenceDiagram
         Resolver-->>Client: Error (kèm thông báo đã gửi lại email)
     end
     
+    Note over Service: === TOTP Check (nếu được bật) ===
+    
+    alt TOTP enabled & không có pin
+        Service-->>Resolver: AuthModel { message: "TOTP code required" }
+        Resolver-->>Client: { message: "TOTP code required" }
+        Note over Client: Frontend hiển thị form nhập TOTP
+        Client->>Resolver: login({ login, password, pin })
+        Resolver->>Service: login(req, input, userAgent)
+    end
+    
+    alt TOTP enabled & có pin
+        Service->>Service: TOTP.validate(pin)
+        alt Invalid pin
+            Service-->>Resolver: BadRequestException("Invalid TOTP code")
+        end
+    end
+    
     Service->>Service: getSessionMetadata(req, userAgent)
     Note over Service: IP → GeoIP lookup<br/>User-Agent → Device detection
     
     Service->>Service: saveSession(req, user, metadata)
     Service->>Redis: SET session:{id} = {userId, createdAt, metadata}
-    Service->>Redis: Set-Cookie (connect.sid)
     
-    Service-->>Resolver: User
-    Resolver-->>Client: UserModel
+    Service-->>Resolver: AuthModel { user, message: "Login successful" }
+    Resolver-->>Client: AuthModel
 ```
 
 **Chi tiết các bước:**
@@ -105,15 +121,24 @@ sequenceDiagram
    - Gọi `verificationService.sendVerificationToken(user)` để gửi lại email
    - Ném `BadRequestException` với message thông báo
 
-4. **Thu thập session metadata** — `getSessionMetadata(req, userAgent)`:
+4. **TOTP Check (2FA)** — Nếu `user.isTotpEnabled === true`:
+   - Nếu client chưa gửi `pin` → trả về `AuthModel { message: "TOTP code required" }` để frontend hiển thị form nhập mã
+   - Nếu client đã gửi `pin` → validate bằng `totp.validate({ token: pin })`:
+     - Sai → `BadRequestException('Invalid TOTP code')`
+     - Đúng → tiếp tục
+   - Xem chi tiết tại [TOTP docs](./totp.md)
+
+5. **Thu thập session metadata** — `getSessionMetadata(req, userAgent)`:
    - Lấy IP (hỗ trợ Cloudflare `cf-connecting-ip`, `x-forwarded-for`)
    - GeoIP lookup → country, city, lat/lng
    - Device detection → browser, OS, device type
 
-5. **Lưu session** — `saveSession(req, user, metadata)`:
+6. **Lưu session** — `saveSession(req, user, metadata)`:
    - Set `req.session.userId`, `req.session.createdAt`, `req.session.metadata`
    - `req.session.save()` → Redis lưu session
    - Cookie được set tự động bởi `express-session`
+
+> **Lưu ý:** Login giờ trả về `AuthModel` thay vì `UserModel`. `AuthModel` chứa 2 field: `user` (nullable) và `message` (nullable). Khi TOTP được bật, lần gọi login đầu tiên (không có `pin`) sẽ trả về `message: "TOTP code required"` mà không có `user`.
 
 ## Luồng đăng xuất (Logout)
 

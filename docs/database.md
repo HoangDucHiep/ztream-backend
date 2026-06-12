@@ -45,6 +45,8 @@ erDiagram
 | `bio` | `String?` | | Giới thiệu ngắn (tùy chọn) |
 | `isVerified` | `Boolean` | `@default(false)` | Trạng thái xác thực chung |
 | `isEmailVerified` | `Boolean` | `@default(false)` | Email đã được xác thực chưa |
+| `isTotpEnabled` | `Boolean` | `@default(false)` | TOTP (2FA) đã được bật chưa |
+| `totpSecret` | `String?` | | Secret key cho TOTP (Base32, nullable) |
 | `createdAt` | `DateTime` | `@default(now())` | Thời điểm tạo |
 | `updatedAt` | `DateTime` | `@updatedAt` | Thời điểm cập nhật cuối |
 

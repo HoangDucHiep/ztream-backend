@@ -88,6 +88,23 @@ query {
 
 ---
 
+### `generateTotpSecret` — Tạo TOTP secret và QR code
+
+**Yêu cầu:** `@Authorization()` (đã đăng nhập)
+
+```graphql
+query {
+  generateTotpSecret {
+    qrcodeUrl
+    secret
+  }
+}
+```
+
+**Cơ chế:** Sinh 15 bytes ngẫu nhiên, encode Base32 → tạo `otpauth://` URL → render QR code PNG dạng Data URL. Xem chi tiết tại [TOTP docs](./totp.md).
+
+---
+
 ## Mutations
 
 ### `createUser` — Đăng ký tài khoản mới
@@ -122,17 +139,43 @@ mutation {
 **Yêu cầu:** Không cần auth
 
 ```graphql
+# Lần 1: Không có pin (nếu TOTP được bật, server sẽ yêu cầu)
 mutation {
   login(data: {
-    login: "john_doe"   # username hoặc email
+    login: "john_doe"
     password: "password123"
   }) {
-    id
-    email
-    username
-    displayName
-    isEmailVerified
+    user { id email username displayName isEmailVerified }
+    message
   }
+}
+
+# Lần 2: Có pin (sau khi server yêu cầu TOTP)
+mutation {
+  login(data: {
+    login: "john_doe"
+    password: "password123"
+    pin: "123456"
+  }) {
+    user { id email username displayName isEmailVerified }
+    message
+  }
+}
+```
+
+**Response không có TOTP hoặc đã có pin đúng:**
+```json
+{
+  "user": { "id": "...", "email": "...", ... },
+  "message": "Login successful"
+}
+```
+
+**Response khi TOTP được bật nhưng chưa gửi pin:**
+```json
+{
+  "user": null,
+  "message": "TOTP code required"
 }
 ```
 
@@ -140,8 +183,12 @@ mutation {
 1. Tìm user theo `username` hoặc `email` (OR query)
 2. Verify password với Argon2
 3. Kiểm tra `isEmailVerified` — nếu chưa verify, gửi lại email xác thực và từ chối
-4. Thu thập session metadata (IP, device, location)
-5. Lưu session vào Redis, set cookie
+4. **TOTP Check:** Nếu `isTotpEnabled`:
+   - Không có `pin` → trả về `{ message: "TOTP code required" }`
+   - Có `pin` → validate TOTP code
+5. Thu thập session metadata (IP, device, location)
+6. Lưu session vào Redis, set cookie
+7. Trả về `AuthModel { user, message }`
 
 ---
 
@@ -170,6 +217,25 @@ mutation {
 ```
 
 **Cơ chế:** Chỉ clear cookie (không xóa session trong Redis).
+
+---
+
+### `enableTotp` — Kích hoạt TOTP (2FA)
+
+**Yêu cầu:** `@Authorization()`
+
+```graphql
+mutation {
+  enableTotp(data: {
+    secret: "JBSWY3DPEHPK3PXPJBSWY3DP"
+    pin: "123456"
+  })
+}
+```
+
+**Cơ chế:** Validate TOTP pin với secret → lưu `totpSecret` và set `isTotpEnabled = true` trong DB. Xem chi tiết tại [TOTP docs](./totp.md).
+
+---
 
 ---
 
@@ -260,9 +326,25 @@ mutation {
 | `bio` | `String` | ✅ | Tiểu sử |
 | `isVerified` | `Boolean!` | | Trạng thái xác thực |
 | `isEmailVerified` | `Boolean!` | | Email đã xác thực |
+| `isTotpEnabled` | `Boolean!` | | TOTP đã được bật |
+| `totpSecret` | `String` | ✅ | TOTP secret (Base32, nullable) |
 | `password` | `String!` | | ⚠️ Hash mật khẩu (nên ẩn trong tương lai) |
 | `createdAt` | `DateTime!` | | Thời điểm tạo |
 | `updatedAt` | `DateTime!` | | Thời điểm cập nhật |
+
+### `AuthModel`
+
+| Field | Type | Nullable | Mô tả |
+|-------|------|----------|-------|
+| `user` | `UserModel` | ✅ | User object (null khi cần TOTP) |
+| `message` | `String` | ✅ | "TOTP code required" hoặc "Login successful" |
+
+### `TotpModel`
+
+| Field | Type | Mô tả |
+|-------|------|-------|
+| `qrcodeUrl` | `String!` | QR code dạng Data URL (PNG base64) |
+| `secret` | `String!` | Secret key Base32 (24 ký tự) |
 
 ### `SessionModel`
 

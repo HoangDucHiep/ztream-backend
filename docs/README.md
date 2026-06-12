@@ -14,6 +14,7 @@ Trang index cho toàn bộ tài liệu của dự án **ztream-backend** — m�
 | [6. Password Recovery](./password-recovery.md) | Luồng khôi phục mật khẩu chi tiết |
 | [7. Quản lý Session](./session-management.md) | Cách session được lưu trữ, metadata, quản lý đa phiên |
 | [8. Hạ tầng & Triển khai](./infrastructure.md) | Docker Compose, biến môi trường, Redis, PostgreSQL |
+| [9. TOTP (Xác thực 2 lớp)](./totp.md) | Time-based One-Time Password, QR code, Authenticator app |
 
 ## Công nghệ sử dụng
 
@@ -30,6 +31,9 @@ Trang index cho toàn bộ tài liệu của dự án **ztream-backend** — m�
 | **React Email** | Email templates |
 | **device-detector-js** | Phân tích User-Agent |
 | **geoip-lite** | Geolocation từ IP |
+| **otpauth** | TOTP generation & validation |
+| **hi-base32** | Encode secret sang Base32 |
+| **qrcode** | Tạo QR code cho TOTP setup |
 
 ## Tính năng hiện tại
 
@@ -40,3 +44,4 @@ Trang index cho toàn bộ tài liệu của dự án **ztream-backend** — m�
 5. **Quên mật khẩu** — Gửi email reset password kèm metadata (vị trí, thiết bị, IP)
 6. **Đổi mật khẩu** — Đặt mật khẩu mới với token
 7. **Thông tin cá nhân** — Lấy thông tin user hiện tại
+8. **TOTP (Xác thực 2 lớp)** — 2FA với Time-based One-Time Password, QR code setup, tích hợp Authenticator app
