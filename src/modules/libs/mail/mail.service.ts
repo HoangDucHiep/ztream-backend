@@ -5,6 +5,7 @@ import { render } from '@react-email/components';
 import { VerificationTemplate } from './templates/verification.template';
 import type { SessionMetadata } from '@/src/shared/types/session-metadata.type';
 import { PasswordRecoveryTemplate } from './templates/password-recovery.template';
+import { DeactivateTemplate } from './templates/deactivate.template';
 
 @Injectable()
 export class MailService {
@@ -34,6 +35,16 @@ export class MailService {
     );
 
     return await this.sendMail(email, 'Reset your password', html);
+  }
+
+  public async sendDeactivateToken(
+    email: string,
+    token: string,
+    metadata: SessionMetadata,
+  ): Promise<any> {
+    const html = await render(DeactivateTemplate({ token, metadata }));
+
+    return await this.sendMail(email, 'Deactivate your account', html);
   }
 
   private async sendMail(

@@ -64,5 +64,7 @@ export class TotpService {
         totpSecret: null,
       },
     });
+
+    return true;
   }
 }
