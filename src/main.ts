@@ -9,6 +9,7 @@ import { RedisService } from './core/redis/redis.service';
 import RedisStore from 'connect-redis';
 import cookieParser from 'cookie-parser';
 import session from 'express-session';
+import graphqlUploadExpress from 'graphql-upload/graphqlUploadExpress.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(CoreModule);
@@ -18,6 +19,7 @@ async function bootstrap() {
   const config = app.get(ConfigService);
 
   app.use(cookieParser(config.getOrThrow<string>('COOKIES_SECRET')));
+  app.use(config.getOrThrow<string>('GRAPHQL_PREFIX'), graphqlUploadExpress());
 
   app.useGlobalPipes(
     new ValidationPipe({

@@ -14,6 +14,8 @@ import { PasswordRecoveryModule } from '../modules/auth/password-recovery/passwo
 import { TotpModule } from '../modules/auth/totp/totp.module';
 import { DeactivateModule } from '../modules/auth/deactivate/deactivate.module';
 import { CronModule } from '../modules/cron/cron.module';
+import { StorageModule } from '../modules/libs/storage/storage.module';
+import { ProfileModule } from '../modules/auth/profile/profile.module';
 
 @Module({
   imports: [
@@ -29,6 +31,8 @@ import { CronModule } from '../modules/cron/cron.module';
     }),
     PrismaModule,
     RedisModule,
+    CronModule,
+    StorageModule,
     AccountModule,
     SessionModule,
     VerificationModule,
@@ -36,7 +40,7 @@ import { CronModule } from '../modules/cron/cron.module';
     PasswordRecoveryModule,
     TotpModule,
     DeactivateModule,
-    CronModule,
+    ProfileModule,
   ],
 })
 export class CoreModule {}
