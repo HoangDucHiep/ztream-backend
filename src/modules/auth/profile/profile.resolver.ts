@@ -3,7 +3,7 @@ import { ProfileService } from './profile.service';
 import { User } from '@/prisma/generated';
 import { Authorization } from '@/src/shared/decorators/auth.decorator';
 import { Authorized } from '@/src/shared/decorators/authorized.decorator';
-import GraphQLUpload from 'graphql-upload/GraphQLUpload.mjs';
+import GraphQLUpload from 'graphql-upload/GraphQLUpload.js';
 import {
   FileUploadValue,
   FileValidationPipe,
