@@ -16,6 +16,8 @@ import { DeactivateModule } from '../modules/auth/deactivate/deactivate.module';
 import { CronModule } from '../modules/cron/cron.module';
 import { StorageModule } from '../modules/libs/storage/storage.module';
 import { ProfileModule } from '../modules/auth/profile/profile.module';
+import { StreamModule } from '../modules/stream/stream.module';
+import { LivekitModule } from '../modules/libs/livekit/livekit.module';
 
 @Module({
   imports: [
@@ -33,6 +35,7 @@ import { ProfileModule } from '../modules/auth/profile/profile.module';
     RedisModule,
     CronModule,
     StorageModule,
+    LivekitModule,
     AccountModule,
     SessionModule,
     VerificationModule,
@@ -41,6 +44,7 @@ import { ProfileModule } from '../modules/auth/profile/profile.module';
     TotpModule,
     DeactivateModule,
     ProfileModule,
+    StreamModule,
   ],
 })
 export class CoreModule {}
