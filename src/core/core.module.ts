@@ -18,6 +18,7 @@ import { StorageModule } from '../modules/libs/storage/storage.module';
 import { ProfileModule } from '../modules/auth/profile/profile.module';
 import { StreamModule } from '../modules/stream/stream.module';
 import { LivekitModule } from '../modules/libs/livekit/livekit.module';
+import { getLiveKitConfig } from './config/livekit.config';
 
 @Module({
   imports: [
@@ -30,6 +31,11 @@ import { LivekitModule } from '../modules/libs/livekit/livekit.module';
       imports: [ConfigModule],
       useFactory: getGraphQLConfig,
       inject: [ConfigService],
+    }),
+    LivekitModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: getLiveKitConfig,
     }),
     PrismaModule,
     RedisModule,
