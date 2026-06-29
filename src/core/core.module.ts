@@ -19,6 +19,7 @@ import { ProfileModule } from '../modules/auth/profile/profile.module';
 import { StreamModule } from '../modules/stream/stream.module';
 import { LivekitModule } from '../modules/libs/livekit/livekit.module';
 import { getLiveKitConfig } from './config/livekit.config';
+import { IngressModule } from '../modules/stream/ingress/ingress.module';
 
 @Module({
   imports: [
@@ -51,6 +52,7 @@ import { getLiveKitConfig } from './config/livekit.config';
     DeactivateModule,
     ProfileModule,
     StreamModule,
+    IngressModule,
   ],
 })
 export class CoreModule {}

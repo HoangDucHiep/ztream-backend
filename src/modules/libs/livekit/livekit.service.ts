@@ -22,7 +22,11 @@ export class LivekitService {
       this.options.apiSecret,
     );
 
-    this.ingressClient = new IngressClient(this.options.apiUrl);
+    this.ingressClient = new IngressClient(
+      this.options.apiUrl,
+      this.options.apiKey,
+      this.options.apiSecret,
+    );
 
     this.webhookReceiver = new WebhookReceiver(
       this.options.apiKey,
@@ -34,7 +38,7 @@ export class LivekitService {
     return this.createProxy(this.ingressClient);
   }
 
-  public get romm(): RoomServiceClient {
+  public get room(): RoomServiceClient {
     return this.createProxy(this.roomService);
   }
 
