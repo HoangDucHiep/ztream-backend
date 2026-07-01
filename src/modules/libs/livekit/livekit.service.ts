@@ -43,7 +43,7 @@ export class LivekitService {
   }
 
   public get receiver(): WebhookReceiver {
-    return this.createProxy(this.receiver);
+    return this.createProxy(this.webhookReceiver);
   }
 
   private createProxy<T extends object>(target: T) {
