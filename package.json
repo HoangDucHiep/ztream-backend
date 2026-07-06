@@ -22,7 +22,8 @@
     "db:reset": "prisma migrate reset",
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "db:seed": "ts-node -r tsconfig-paths/register src/core/prisma/prisma.seed.ts"
   },
   "dependencies": {
     "@apollo/server": "^5.5.1",

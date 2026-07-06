@@ -11,6 +11,14 @@ export class CategoryService {
       orderBy: {
         createdAt: 'desc',
       },
+      include: {
+        streams: {
+          include: {
+            category: true,
+            user: true,
+          },
+        },
+      },
     });
   }
 
@@ -25,6 +33,14 @@ export class CategoryService {
     }
 
     const categories = await this.prismaService.category.findMany({
+      include: {
+        streams: {
+          include: {
+            category: true,
+            user: true,
+          },
+        },
+      },
       take: total,
       skip: 0,
     });
