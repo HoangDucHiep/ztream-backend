@@ -13,5 +13,6 @@ export function getGraphQLConfig(
     sortSchema: true,
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     context: ({ req, res }) => ({ req, res }),
+    installSubscriptionHandlers: true,
   };
 }
