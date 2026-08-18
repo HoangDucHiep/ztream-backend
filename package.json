@@ -57,6 +57,7 @@
     "i18n-iso-countries": "^7.14.0",
     "ioredis": "5.4.1",
     "livekit-server-sdk": "1.2.7",
+    "nestjs-telegraf": "^2.9.1",
     "otpauth": "^9.5.1",
     "prisma": "5.21.1",
     "qrcode": "^1.5.4",
@@ -66,6 +67,7 @@
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
     "sharp": "^0.35.1",
+    "telegraf": "^4.16.3",
     "uuid": "^14.0.0"
   },
   "devDependencies": {

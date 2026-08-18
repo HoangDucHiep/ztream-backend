@@ -31,9 +31,8 @@ export function AccountDeletionTemplate({
               Your account has been completely deleted
             </Heading>
             <Text className="text-base text-black mt-2">
-              Your account has been permanently erased from the TeaStream
-              database. All your data and information have been irreversibly
-              removed.
+              Your account has been permanently erased from the Ztream database.
+              All your data and information have been irreversibly removed.
             </Text>
           </Section>
 
@@ -49,7 +48,7 @@ export function AccountDeletionTemplate({
               href={url}
               className="inline-flex justify-center items-center rounded-md mt-2 text-sm font-medium text-white bg-[#1889AE] px-5 py-2 rounded-full"
             >
-              Register on Teastream
+              Register on Ztream
             </Link>
           </Section>
 
