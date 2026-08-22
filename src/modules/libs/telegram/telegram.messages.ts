@@ -1,4 +1,4 @@
-import { User } from '@/prisma/generated';
+import type { SponsorshipPlan, User } from '@/prisma/generated';
 import { SessionMetadata } from '@/src/shared/types/session-metadata.type';
 
 export const MESSAGES = {
@@ -64,4 +64,11 @@ export const MESSAGES = {
 
   newFollowing: (follower: User, followersCount: number) =>
     `<b>You have a new follower!</b>\n\nThis user <a href="https://zstream.com/${follower.username}">${follower.displayName}</a>\n\nTotal number of followers on your channel: ${followersCount}`,
+  newSponsorship: (plan: SponsorshipPlan, sponsor: User) =>
+    `<b>🎉 New Sponsorship!</b>\n\n` +
+    `You have received a new sponsorship for plan <b>${plan.title}</b>.\n` +
+    `💰 Amount: <b>${plan.price} USD</b>\n` +
+    `🧑‍💻 Sponsor: <a href="https://zstream.com/${sponsor.username}">${sponsor.displayName}</a>\n` +
+    `📅 Date: <b>${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}</b>\n\n` +
+    `Thank you for your work and support on the ZStream platform!`,
 };

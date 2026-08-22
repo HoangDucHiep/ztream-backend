@@ -12,7 +12,7 @@ import session from 'express-session';
 import graphqlUploadExpress from 'graphql-upload/graphqlUploadExpress.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(CoreModule);
+  const app = await NestFactory.create(CoreModule, { rawBody: true });
 
   const redis = app.get(RedisService);
 

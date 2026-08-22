@@ -1,4 +1,4 @@
-import { TokenType, User } from '@/prisma/generated';
+import { type SponsorshipPlan, TokenType, type User } from '@/prisma/generated';
 import { PrismaService } from '@/src/core/prisma/prisma.service';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -168,7 +168,10 @@ export class TelegramService extends Telegraf {
   }
 
   public async sendNewFollowing(chatId: string, follower: User) {
-    console.log('[Telegram] sendNewFollowing called', { chatId, followerUsername: follower.username });
+    console.log('[Telegram] sendNewFollowing called', {
+      chatId,
+      followerUsername: follower.username,
+    });
 
     const user: { _count: { followers: number } } | null =
       await this.prismaService.user.findUnique({
@@ -188,11 +191,30 @@ export class TelegramService extends Telegraf {
       return;
     }
 
-    console.log('[Telegram] Sending message to', chatId, 'with followers count:', user._count.followers);
+    console.log(
+      '[Telegram] Sending message to',
+      chatId,
+      'with followers count:',
+      user._count.followers,
+    );
 
     await this.telegram.sendMessage(
       chatId,
       MESSAGES.newFollowing(follower, user._count.followers),
+      {
+        parse_mode: 'HTML',
+      },
+    );
+  }
+
+  public async sendNewSponsorship(
+    chatId: string,
+    plan: SponsorshipPlan,
+    sponsor: User,
+  ) {
+    await this.telegram.sendMessage(
+      chatId,
+      MESSAGES.newSponsorship(plan, sponsor),
       {
         parse_mode: 'HTML',
       },
