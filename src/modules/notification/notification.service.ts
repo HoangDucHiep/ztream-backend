@@ -102,6 +102,30 @@ export class NotificationService {
     return notification;
   }
 
+  public async createEnableTwoFactor(userId: string) {
+    const notification = await this.prismaService.notification.create({
+      data: {
+        message: `<b className='font-medium'>Ensure your security!</b>
+<p>Enable two-factor authentication in your account settings to increase protection.</p>`,
+        type: NotificationType.ENABLE_TWO_FACTOR,
+        userId,
+      },
+    });
+    return notification;
+  }
+
+  public async createVerifyChannel(userId: string) {
+    const notification = await this.prismaService.notification.create({
+      data: {
+        message: `<b className='font-medium'>Congratulations!</b>
+<p>Your channel is verified, and now it will display the official checkmark.</p>`,
+        type: NotificationType.VERIFIED_CHANNEL,
+        userId,
+      },
+    });
+    return notification;
+  }
+
   public async changeSettings(
     user: User,
     input: ChangeNotificationsSettingsInput,

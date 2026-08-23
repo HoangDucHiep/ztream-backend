@@ -4,5 +4,6 @@ import { NotificationResolver } from './notification.resolver';
 
 @Module({
   providers: [NotificationResolver, NotificationService],
+  exports: [NotificationService],
 })
 export class NotificationModule {}

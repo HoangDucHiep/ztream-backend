@@ -71,4 +71,12 @@ export const MESSAGES = {
     `🧑‍💻 Sponsor: <a href="https://zstream.com/${sponsor.username}">${sponsor.displayName}</a>\n` +
     `📅 Date: <b>${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}</b>\n\n` +
     `Thank you for your work and support on the ZStream platform!`,
+  enableTwoFactor:
+    `🔐 Ensure your security!\n\n` +
+    `Enable two-factor authentication in <a href="https://zstream.com/dashboard/settings">account settings</a>.`,
+  verifyChannel:
+    `<b>🎉 Congratulations! Your channel is verified</b>\n\n` +
+    `We are pleased to inform you that your channel is now verified, and you have received the official badge.\n\n` +
+    `The verification badge confirms the authenticity of your channel and increases viewer trust.\n\n` +
+    `Thank you for being with us and continuing to grow your channel together with ZStream!`,
 };
