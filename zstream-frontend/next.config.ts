@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/libs/i18n/request.ts");
+
 const nextConfig: NextConfig = {
 	env: {
 		NEST_PUBLIC_SERVER_URL:
@@ -9,4 +13,4 @@ const nextConfig: NextConfig = {
 	reactStrictMode: true,
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);
