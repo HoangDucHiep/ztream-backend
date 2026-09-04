@@ -1,5 +1,21 @@
 {
-	"home": {
-		"title": "Trang chủ"
+	"auth": {
+		"register": {
+			"heading": "Đăng ký TeaStream",
+			"backButtonLabel": "Bạn đã có tài khoản? Đăng nhập",
+			"usernameLabel": "Tên người dùng",
+			"usernameDescription": "Người dùng khác sẽ nhận biết bạn bằng tên này.",
+			"emailLabel": "Email",
+			"emailDescription": "Email có thể được dùng để gửi các thông báo liên quan đến tài khoản của bạn.",
+			"passwordLabel": "Mật khẩu",
+			"passwordDescription": "Mật khẩu phải có ít nhất 8 ký tự.",
+			"submitButton": "Đăng ký",
+			"successAlertTitle": "Kiểm tra email của bạn",
+			"successAlertDescription": "Email xác nhận đã được gửi đến địa chỉ của bạn. Nếu không thấy email, hãy kiểm tra thư mục Spam.",
+			"errorMessage": "Không thể tạo tài khoản"
+		},
+		"verify": {
+			"successMessage": "Account verified"
+		}
 	}
 }

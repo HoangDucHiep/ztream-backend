@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from "next-intl";
 
 import { GeistSans } from "geist/font/sans";
 import { ThemeProvider } from "@/providers/ThemeProvider";
+import { ToastProvider } from "@/providers/ToastProvider";
 
 export const metadata: Metadata = {
 	title: "Create Next App",
@@ -31,6 +32,7 @@ export default async function RootLayout({
 							defaultTheme="dark"
 							disableTransitionOnChange
 						>
+							<ToastProvider />
 							{children}
 						</ThemeProvider>
 					</NextIntlClientProvider>

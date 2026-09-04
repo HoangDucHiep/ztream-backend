@@ -17,8 +17,22 @@ import {
 } from "@/components/ui/common/Form";
 import { Input } from "@/components/ui/common/Input";
 import { Button } from "@/components/ui/common/Button";
+import { useCreateUserMutation } from "@/graphql/generated/output";
+import { toast } from "sonner";
+import { useState } from "react";
+import {
+	Alert,
+	AlertDescription,
+	AlertTitle,
+} from "@/components/ui/common/Alert";
+import { CircleCheck } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export function CreateAccountForm() {
+	const t = useTranslations("auth.register");
+
+	const [isSuccess, setIsSuccess] = useState(false);
+
 	const form = useForm<TypeCreateAccountSchema>({
 		resolver: zodResolver(createAccountSchema),
 		defaultValues: {
@@ -28,83 +42,111 @@ export function CreateAccountForm() {
 		},
 	});
 
+	const [create, { loading: isLoadingCreate }] = useCreateUserMutation({
+		onCompleted() {
+			setIsSuccess(true);
+		},
+		onError() {
+			toast.error(t("errorMessage"));
+		},
+	});
+
 	const { isValid } = form.formState;
 
 	function onSubmit(data: TypeCreateAccountSchema) {
-		console.log(data);
+		create({ variables: { data } });
 	}
 
 	return (
 		<AuthWrapper
-			heading="Registration in TeaStream"
-			backButtonLabel="Do you have an account? Log in"
+			heading={t("heading")}
+			backButtonLabel={t("backButtonLabel")}
 			backButtonHref="/account/login"
 		>
-			<Form {...form}>
-				<form
-					onSubmit={form.handleSubmit(onSubmit)}
-					className="grid gap-y-3"
-				>
-					<FormField
-						control={form.control}
-						name="username"
-						render={({ field }) => (
-							<FormItem>
-								<FormLabel>Username</FormLabel>
-								<FormControl>
-									<Input placeholder="johndoe" {...field} />
-								</FormControl>
-								<FormDescription>
-									Field for entering a name
-								</FormDescription>
-							</FormItem>
-						)}
-					/>
+			{isSuccess ? (
+				<Alert>
+					<CircleCheck className="size-4" />
+					<AlertTitle>{t("successAlertTitle")}</AlertTitle>
+					<AlertDescription>
+						{t("successAlertDescription")}
+					</AlertDescription>
+				</Alert>
+			) : (
+				<Form {...form}>
+					<form
+						onSubmit={form.handleSubmit(onSubmit)}
+						className="grid gap-y-3"
+					>
+						<FormField
+							control={form.control}
+							name="username"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>{t("usernameLabel")}</FormLabel>
+									<FormControl>
+										<Input
+											placeholder="johndoe"
+											disabled={isLoadingCreate}
+											{...field}
+										/>
+									</FormControl>
+									<FormDescription>
+										{t("usernameDescription")}
+									</FormDescription>
+								</FormItem>
+							)}
+						/>
 
-					<FormField
-						control={form.control}
-						name="email"
-						render={({ field }) => (
-							<FormItem>
-								<FormLabel>Email</FormLabel>
-								<FormControl>
-									<Input
-										placeholder="john.doe@example.com"
-										{...field}
-									/>
-								</FormControl>
-								<FormDescription>
-									Field for entering email
-								</FormDescription>
-							</FormItem>
-						)}
-					/>
+						<FormField
+							control={form.control}
+							name="email"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>{t("emailLabel")}</FormLabel>
+									<FormControl>
+										<Input
+											placeholder="john.doe@example.com"
+											disabled={isLoadingCreate}
+											{...field}
+										/>
+									</FormControl>
+									<FormDescription>
+										{t("emailDescription")}
+									</FormDescription>
+								</FormItem>
+							)}
+						/>
 
-					<FormField
-						control={form.control}
-						name="password"
-						render={({ field }) => (
-							<FormItem>
-								<FormLabel>Password</FormLabel>
-								<FormControl>
-									<Input
-										placeholder="********"
-										type="password"
-										{...field}
-									/>
-								</FormControl>
-								<FormDescription>
-									Field for entering password
-								</FormDescription>
-							</FormItem>
-						)}
-					/>
+						<FormField
+							control={form.control}
+							name="password"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>{t("passwordLabel")}</FormLabel>
+									<FormControl>
+										<Input
+											placeholder="********"
+											type="password"
+											disabled={isLoadingCreate}
+											{...field}
+										/>
+									</FormControl>
+									<FormDescription>
+										{t("passwordDescription")}
+									</FormDescription>
+								</FormItem>
+							)}
+						/>
 
-					<Button className="mt-2 w-full" disabled={!isValid}>
-						Continue
-					</Button>
-				</form>
-			</Form>
+						<Button
+							className="mt-2 w-full"
+							disabled={!isValid || isLoadingCreate}
+						>
+							{t("submitButton")}
+						</Button>
+					</form>
+				</Form>
+			)}
 		</AuthWrapper>
 	);
 }
