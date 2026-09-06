@@ -1,7 +1,7 @@
 {
 	"auth": {
 		"register": {
-			"heading": "Đăng ký TeaStream",
+			"heading": "Đăng ký ZStream",
 			"backButtonLabel": "Bạn đã có tài khoản? Đăng nhập",
 			"usernameLabel": "Tên người dùng",
 			"usernameDescription": "Người dùng khác sẽ nhận biết bạn bằng tên này.",
@@ -15,7 +15,9 @@
 			"errorMessage": "Không thể tạo tài khoản"
 		},
 		"verify": {
-			"successMessage": "Account verified"
+			"heading": "Xác minh tài khoản",
+			"successMessage": "Tài khoản đã được xác minh",
+			"errorMessage": "Lỗi khi xác minh tài khoản"
 		}
 	}
 }

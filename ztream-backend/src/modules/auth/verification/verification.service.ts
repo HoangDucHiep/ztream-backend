@@ -1,5 +1,5 @@
 import { PrismaService } from '@/src/core/prisma/prisma.service';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { MailService } from '../../libs/mail/mail.service';
 import { VerificationInput } from './inputs/verification.input';
 import { TokenType, User } from '@/prisma/generated';
@@ -7,6 +7,8 @@ import { getSessionMetadata } from '@/src/shared/utils/session-metadata.util';
 import { saveSession } from '@/src/shared/utils/session.util';
 import { Request } from 'express';
 import { generateToken } from '@/src/shared/utils/generate-token.util';
+import { AuthModel } from '../account/models/auth.model';
+import { UserModel } from '../account/models/user.model';
 
 @Injectable()
 export class VerificationService {
@@ -19,7 +21,7 @@ export class VerificationService {
     req: Request,
     input: VerificationInput,
     userAgent: string,
-  ) {
+  ): Promise<AuthModel> {
     const { token } = input;
 
     const existingToken = await this.prismaService.token.findUnique({
@@ -30,16 +32,16 @@ export class VerificationService {
     });
 
     if (!existingToken) {
-      throw new BadRequestException('Token not found');
+      return { user: undefined, message: 'Token not found' };
     }
 
     if (!existingToken.userId) {
-      throw new BadRequestException('Token is not linked to any user');
+      return { user: undefined, message: 'Token is not linked to any user' };
     }
 
     const hasExpired = new Date(existingToken.expiresIn) < new Date();
     if (hasExpired) {
-      throw new BadRequestException('Token expired');
+      return { user: undefined, message: 'Token expired' };
     }
 
     const user = await this.prismaService.user.update({
@@ -59,8 +61,9 @@ export class VerificationService {
     });
 
     const metadata = getSessionMetadata(req, userAgent);
+    const sessionUser = await saveSession(req, user, metadata);
 
-    return saveSession(req, user, metadata);
+    return { user: sessionUser as UserModel, message: undefined };
   }
 
   public async sendVerificationToken(user: User) {

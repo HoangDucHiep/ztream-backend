@@ -37,10 +37,7 @@ const AlertTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
 	<h5
 		ref={ref}
-		className={cn(
-			"mb-1 font-medium leading-none tracking-tight",
-			className,
-		)}
+		className={cn("mb-1 font-medium leading-none tracking-wide", className)}
 		{...props}
 	/>
 ));
@@ -52,7 +49,10 @@ const AlertDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
 	<div
 		ref={ref}
-		className={cn("text-sm [&_p]:leading-relaxed", className)}
+		className={cn(
+			"mt-2 text-sm text-muted-foreground [&_p]:leading-relaxed",
+			className,
+		)}
 		{...props}
 	/>
 ));

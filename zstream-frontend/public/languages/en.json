@@ -1,7 +1,7 @@
 {
 	"auth": {
 		"register": {
-			"heading": "Registration in TeaStream",
+			"heading": "Registration in ZStream",
 			"backButtonLabel": "Do you have an account? Log in",
 			"usernameLabel": "Username",
 			"usernameDescription": "Other users will know you by this name.",
@@ -15,7 +15,9 @@
 			"errorMessage": "Error creating account"
 		},
 		"verify": {
-			"successMessage": "Account verified"
+			"heading": "Account verification",
+			"successMessage": "Account verified",
+			"errorMessage": "Error verifying account"
 		}
 	}
 }
