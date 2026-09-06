@@ -1,7 +1,7 @@
 {
 	"auth": {
 		"register": {
-			"heading": "Đăng ký ZStream",
+			"heading": "Đăng ký TeaStream",
 			"backButtonLabel": "Bạn đã có tài khoản? Đăng nhập",
 			"usernameLabel": "Tên người dùng",
 			"usernameDescription": "Người dùng khác sẽ nhận biết bạn bằng tên này.",
@@ -18,6 +18,20 @@
 			"heading": "Xác minh tài khoản",
 			"successMessage": "Tài khoản đã được xác minh",
 			"errorMessage": "Lỗi khi xác minh tài khoản"
+		},
+		"login": {
+			"heading": "Đăng nhập vào ZStream",
+			"backButtonLabel": "Chưa có tài khoản? Đăng ký!",
+			"loginLabel": "Tên đăng nhập",
+			"loginDescription": "Tên người dùng hoặc email bạn đã sử dụng khi đăng ký.",
+			"passwordLabel": "Mật khẩu",
+			"passwordDescription": "Mật khẩu bạn đã sử dụng khi đăng ký.",
+			"pinLabel": "Mã 6 chữ số",
+			"pinDescription": "Nhập mã từ ứng dụng xác thực của bạn.",
+			"forgotPassword": "Quên mật khẩu?",
+			"submitButton": "Đăng nhập",
+			"successMessage": "Bạn đã đăng nhập thành công",
+			"errorMessage": "Lỗi khi đăng nhập"
 		}
 	}
 }

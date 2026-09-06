@@ -60,14 +60,21 @@ export default {
 					DEFAULT: "var(--sidebar)",
 					foreground: "var(--sidebar-foreground)",
 					primary: "var(--sidebar-primary)",
-					"primary-foreground":
-						"var(--sidebar-primary-foreground)",
+					"primary-foreground": "var(--sidebar-primary-foreground)",
 					accent: "var(--sidebar-accent)",
-					"accent-foreground":
-						"var(--sidebar-accent-foreground)",
+					"accent-foreground": "var(--sidebar-accent-foreground)",
 					border: "var(--sidebar-border)",
 					ring: "var(--sidebar-ring)",
 				},
+			},
+			keyframes: {
+				"caret-blink": {
+					"0%,70%,100%": { opacity: "1" },
+					"20%,50%": { opacity: "0" },
+				},
+			},
+			animation: {
+				"caret-blink": "caret-blink 1.25s ease-out infinite",
 			},
 		},
 	},
