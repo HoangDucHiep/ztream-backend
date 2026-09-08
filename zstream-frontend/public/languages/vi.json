@@ -32,6 +32,27 @@
 			"submitButton": "Đăng nhập",
 			"successMessage": "Bạn đã đăng nhập thành công",
 			"errorMessage": "Lỗi khi đăng nhập"
+		},
+		"resetPassword": {
+			"heading": "Khôi phục mật khẩu",
+			"backButtonLabel": "Đã có tài khoản? Đăng nhập",
+			"emailLabel": "Email",
+			"emailDescription": "Email bạn đã sử dụng khi đăng ký",
+			"submitButton": "Khôi phục mật khẩu",
+			"successAlertTitle": "Liên kết đã được gửi",
+			"successAlertDescription": "Chúng tôi đã gửi liên kết khôi phục mật khẩu đến email của bạn. Nếu bạn bật thông báo trên Telegram, liên kết cũng đã được gửi ở đó",
+			"errorMessage": "Có lỗi xảy ra khi khôi phục mật khẩu"
+		},
+		"newPassword": {
+			"heading": "Mật khẩu mới",
+			"backButtonLabel": "Đã có tài khoản? Đăng nhập",
+			"passwordLabel": "Mật khẩu mới",
+			"passwordDescription": "Mật khẩu bạn đã sử dụng khi đăng ký",
+			"passwordRepeatLabel": "Nhập lại mật khẩu",
+			"passwordRepeatDescription": "Nhập lại mật khẩu mới để xác nhận",
+			"submitButton": "Đặt mật khẩu mới",
+			"successMessage": "Mật khẩu đã được thay đổi thành công",
+			"errorMessage": "Có lỗi xảy ra khi đặt mật khẩu mới"
 		}
 	}
 }

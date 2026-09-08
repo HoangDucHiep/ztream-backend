@@ -2,13 +2,9 @@
 
 import {
 	LoginUserMutation,
-	useCreateUserMutation,
 	useLoginUserMutation,
 } from "@/graphql/generated/output";
-import {
-	TypeCreateAccountSchema,
-	createAccountSchema,
-} from "@/schemas/auth/create-account.schema";
+import {} from "@/schemas/auth/create-account.schema";
 import { loginSchema, TypeLoginSchema } from "@/schemas/auth/login-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";

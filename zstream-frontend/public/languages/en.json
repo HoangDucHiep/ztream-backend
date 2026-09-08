@@ -32,6 +32,27 @@
 			"submitButton": "Login",
 			"successMessage": "You have successfully logged in",
 			"errorMessage": "Error when logging in"
+		},
+		"resetPassword": {
+			"heading": "Reset Password",
+			"backButtonLabel": "Already have an account? Login",
+			"emailLabel": "Email",
+			"emailDescription": "Your email that you used during registration",
+			"submitButton": "Reset Password",
+			"successAlertTitle": "Link Sent",
+			"successAlertDescription": "We have sent a password reset link to your email. If you have Telegram notifications enabled, the link has also been sent there",
+			"errorMessage": "Error while resetting password"
+		},
+		"newPassword": {
+			"heading": "New password",
+			"backButtonLabel": "Already have an account? Sign in",
+			"passwordLabel": "New password",
+			"passwordDescription": "The password you used during registration",
+			"passwordRepeatLabel": "Repeat password",
+			"passwordRepeatDescription": "Repeat your new password for confirmation",
+			"submitButton": "Set new password",
+			"successMessage": "Password successfully changed",
+			"errorMessage": "Error when setting a new password"
 		}
 	}
 }
