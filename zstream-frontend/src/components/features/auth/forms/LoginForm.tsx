@@ -30,11 +30,14 @@ import {
 	InputOTPSlot,
 } from "@/components/ui/common/InputOTP";
 import Link from "next/link";
+import { useAuth } from "@/hooks/useAuth";
 
 export function LoginForm() {
 	const t = useTranslations("auth.login");
 
 	const router = useRouter();
+
+	const { auth } = useAuth();
 
 	const [isShowTwoFactor, setIsShowTwoFactor] = useState(false);
 
@@ -51,6 +54,7 @@ export function LoginForm() {
 			if (data.login.message === "TOTP code required") {
 				setIsShowTwoFactor(true);
 			} else {
+				auth();
 				toast.success(t("successMessage"));
 				router.push("/dashboard/settings");
 			}
