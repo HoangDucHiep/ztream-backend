@@ -1,0 +1,6 @@
+query FindProfile {
+	findProfile {
+		username
+		displayName
+	}
+}
