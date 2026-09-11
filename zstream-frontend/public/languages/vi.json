@@ -1,4 +1,47 @@
 {
+	"layout": {
+		"logo": {
+			"platform": "Nền tảng phát trực tuyến"
+		},
+		"headerMenu": {
+			"login": "Đăng nhập",
+			"register": "Đăng ký",
+			"profileMenu": {
+				"logoutSuccess": "Bạn đã đăng xuất thành công",
+				"channel": "Kênh của tôi",
+				"dashboard": "Bảng điều khiển",
+				"logout": "Đăng xuất"
+			}
+		},
+		"search": {
+			"placeholder": "Tìm kiếm"
+		},
+		"dashboardNav": {
+			"settings": "Cài đặt",
+			"streamSettings": "Cài đặt stream",
+			"keys": "Khóa stream",
+			"chatSettings": "Cài đặt chat",
+			"followers": "Người theo dõi",
+			"sponsors": "Nhà tài trợ",
+			"premium": "Gói cao cấp",
+			"transactions": "Giao dịch"
+		},
+		"sidebarHeader": {
+			"expand": "Mở rộng",
+			"collapse": "Thu gọn",
+			"navigation": "Điều hướng",
+			"forYou": "Dành cho bạn"
+		},
+		"userNav": {
+			"home": "Trang chủ",
+			"categories": "Danh mục",
+			"streams": "Luồng phát",
+			"recommended": "Đề xuất"
+		},
+		"recommended": {
+			"heading": "Đề xuất"
+		}
+	},
 	"auth": {
 		"register": {
 			"heading": "Đăng ký TeaStream",

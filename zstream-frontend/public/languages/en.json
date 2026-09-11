@@ -1,4 +1,47 @@
 {
+	"layout": {
+		"logo": {
+			"platform": "Streaming platform"
+		},
+		"headerMenu": {
+			"login": "Login",
+			"register": "Register",
+			"profileMenu": {
+				"logoutSuccess": "You have successfully logged out",
+				"channel": "My channel",
+				"dashboard": "Dashboard",
+				"logout": "Logout"
+			}
+		},
+		"search": {
+			"placeholder": "Search"
+		},
+		"dashboardNav": {
+			"settings": "Settings",
+			"streamSettings": "Stream settings",
+			"keys": "Stream keys",
+			"chatSettings": "Chat settings",
+			"followers": "Followers",
+			"sponsors": "Sponsors",
+			"premium": "Premium plans",
+			"transactions": "Transactions"
+		},
+		"sidebarHeader": {
+			"expand": "Expand",
+			"collapse": "Collapse",
+			"navigation": "Navigation",
+			"forYou": "For you"
+		},
+		"userNav": {
+			"home": "Home",
+			"categories": "Categories",
+			"streams": "Streams",
+			"recommended": "Recommended"
+		},
+		"recommended": {
+			"heading": "Recommended"
+		}
+	},
 	"auth": {
 		"register": {
 			"heading": "Registration in ZStream",
