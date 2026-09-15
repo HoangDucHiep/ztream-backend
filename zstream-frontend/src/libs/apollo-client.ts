@@ -1,12 +1,13 @@
-import { ApolloClient, InMemoryCache } from '@apollo/client'
-import { HttpLink } from '@apollo/client/link/http'
+import { ApolloClient, InMemoryCache } from "@apollo/client";
+import { HttpLink } from "@apollo/client/link/http";
+import { SERVER_URL } from "./constants/url.constants";
 
 const httpLink = new HttpLink({
-	uri: process.env.NEST_PUBLIC_SERVER_URL,
-	credentials: 'include'
-})
+	uri: SERVER_URL,
+	credentials: "include",
+});
 
 export const client = new ApolloClient({
 	link: httpLink,
-	cache: new InMemoryCache()
-})
+	cache: new InMemoryCache(),
+});

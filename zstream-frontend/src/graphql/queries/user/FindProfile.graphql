@@ -2,5 +2,7 @@ query FindProfile {
 	findProfile {
 		username
 		displayName
+		email
+		avatar
 	}
 }
