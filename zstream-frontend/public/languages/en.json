@@ -7,7 +7,8 @@
 			"login": "Login",
 			"register": "Register",
 			"profileMenu": {
-				"logoutSuccess": "You have successfully logged out",
+				"successMessage": "Successfully logged out",
+				"errorMessage": "Logout error",
 				"channel": "My channel",
 				"dashboard": "Dashboard",
 				"logout": "Logout"
