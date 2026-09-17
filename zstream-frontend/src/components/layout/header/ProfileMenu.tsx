@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useLogoutUserMutation } from "@/graphql/generated/output";
 import { toast } from "sonner";
+import { Notifications } from "./notifications/Notifications";
 
 export function ProfileMenu() {
 	const t = useTranslations("layout.headerMenu.profileMenu");
@@ -36,35 +37,39 @@ export function ProfileMenu() {
 	return isLoadingProfile ? (
 		<Loader className="size-6 animate-spin text-muted-foreground" />
 	) : (
-		<DropdownMenu>
-			<DropdownMenuTrigger>
-				<ChannelAvatar channel={user!} />
-			</DropdownMenuTrigger>
-			<DropdownMenuContent align="end" className="w-[230px]">
-				<div className="flex items-center gap-x-3 p-2">
+		<>
+			<Notifications />
+
+			<DropdownMenu>
+				<DropdownMenuTrigger>
 					<ChannelAvatar channel={user!} />
-					<h2 className="font-medium text-foreground">
-						{user?.username}
-					</h2>
-				</div>
-				<DropdownMenuSeparator />
-				<Link href={`/${user?.username}`}>
-					<DropdownMenuItem>
-						<User className="mr-2 size-4" />
-						{t("channel")}
+				</DropdownMenuTrigger>
+				<DropdownMenuContent align="end" className="w-[230px]">
+					<div className="flex items-center gap-x-3 p-2">
+						<ChannelAvatar channel={user!} />
+						<h2 className="font-medium text-foreground">
+							{user?.username}
+						</h2>
+					</div>
+					<DropdownMenuSeparator />
+					<Link href={`/${user?.username}`}>
+						<DropdownMenuItem>
+							<User className="mr-2 size-4" />
+							{t("channel")}
+						</DropdownMenuItem>
+					</Link>
+					<Link href="/dashboard/settings">
+						<DropdownMenuItem>
+							<LayoutDashboard className="mr-2 size-4" />
+							{t("dashboard")}
+						</DropdownMenuItem>
+					</Link>
+					<DropdownMenuItem onClick={() => logout()}>
+						<LogOut className="mr-2 size-2" />
+						{t("logout")}
 					</DropdownMenuItem>
-				</Link>
-				<Link href="/dashboard/settings">
-					<DropdownMenuItem>
-						<LayoutDashboard className="mr-2 size-4" />
-						{t("dashboard")}
-					</DropdownMenuItem>
-				</Link>
-				<DropdownMenuItem onClick={() => logout()}>
-					<LogOut className="mr-2 size-2" />
-					{t("logout")}
-				</DropdownMenuItem>
-			</DropdownMenuContent>
-		</DropdownMenu>
+				</DropdownMenuContent>
+			</DropdownMenu>
+		</>
 	);
 }

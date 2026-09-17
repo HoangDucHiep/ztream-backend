@@ -7,6 +7,12 @@
 			"login": "Đăng nhập",
 			"register": "Đăng ký",
 			"profileMenu": {
+				"notifications": {
+					"heading": "Thông báo",
+					"loading": "Đang tải...",
+					"empty": "Bạn không có thông báo nào"
+				},
+
 				"successMessage": "Đăng xuất thành công",
 				"errorMessage": "Lỗi khi đăng xuất",
 				"channel": "Kênh của tôi",

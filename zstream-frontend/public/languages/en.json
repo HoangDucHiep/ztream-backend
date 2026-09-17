@@ -7,6 +7,12 @@
 			"login": "Login",
 			"register": "Register",
 			"profileMenu": {
+				"notifications": {
+					"heading": "Notifications",
+					"loading": "Loading...",
+					"empty": "You have no notifications"
+				},
+
 				"successMessage": "Successfully logged out",
 				"errorMessage": "Logout error",
 				"channel": "My channel",
