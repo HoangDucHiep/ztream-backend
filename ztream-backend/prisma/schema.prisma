@@ -234,7 +234,7 @@ model SponsorshipSubscription {
     channelId String? @map("channel_id")
 
     createdAt DateTime @default(now()) @map("created_at")
-    updatedAt DateTime @map("updated_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
 
     @@map("sponsorship_subscriptions")
 }

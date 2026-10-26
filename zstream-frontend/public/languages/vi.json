@@ -1,52 +1,56 @@
 {
 	"layout": {
-		"logo": {
-			"platform": "Nền tảng phát trực tuyến"
-		},
-		"headerMenu": {
-			"login": "Đăng nhập",
-			"register": "Đăng ký",
-			"profileMenu": {
-				"notifications": {
-					"heading": "Thông báo",
-					"loading": "Đang tải...",
-					"empty": "Bạn không có thông báo nào"
-				},
+		"header": {
+			"logo": {
+				"platform": "Nền tảng phát trực tuyến"
+			},
+			"headerMenu": {
+				"login": "Đăng nhập",
+				"register": "Đăng ký",
+				"profileMenu": {
+					"notifications": {
+						"heading": "Thông báo",
+						"loading": "Đang tải...",
+						"empty": "Bạn không có thông báo nào"
+					},
 
-				"successMessage": "Đăng xuất thành công",
-				"errorMessage": "Lỗi khi đăng xuất",
-				"channel": "Kênh của tôi",
-				"dashboard": "Bảng điều khiển",
-				"logout": "Đăng xuất"
+					"successMessage": "Đăng xuất thành công",
+					"errorMessage": "Lỗi khi đăng xuất",
+					"channel": "Kênh của tôi",
+					"dashboard": "Bảng điều khiển",
+					"logout": "Đăng xuất"
+				}
+			},
+			"search": {
+				"placeholder": "Tìm kiếm"
 			}
 		},
-		"search": {
-			"placeholder": "Tìm kiếm"
-		},
-		"dashboardNav": {
-			"settings": "Cài đặt",
-			"streamSettings": "Cài đặt stream",
-			"keys": "Khóa stream",
-			"chatSettings": "Cài đặt chat",
-			"followers": "Người theo dõi",
-			"sponsors": "Nhà tài trợ",
-			"premium": "Gói cao cấp",
-			"transactions": "Giao dịch"
-		},
-		"sidebarHeader": {
-			"expand": "Mở rộng",
-			"collapse": "Thu gọn",
-			"navigation": "Điều hướng",
-			"forYou": "Dành cho bạn"
-		},
-		"userNav": {
-			"home": "Trang chủ",
-			"categories": "Danh mục",
-			"streams": "Luồng phát",
-			"recommended": "Đề xuất"
-		},
-		"recommended": {
-			"heading": "Đề xuất"
+		"sidebar": {
+			"header": {
+				"expand": "Mở rộng",
+				"collapse": "Thu gọn",
+				"navigation": "Điều hướng"
+			},
+
+			"dashboardNav": {
+				"settings": "Cài đặt",
+				"streamSettings": "Cài đặt stream",
+				"keys": "Khóa stream",
+				"chatSettings": "Cài đặt chat",
+				"followers": "Người theo dõi",
+				"sponsors": "Nhà tài trợ",
+				"premium": "Gói cao cấp",
+				"transactions": "Giao dịch"
+			},
+			"userNav": {
+				"home": "Trang chủ",
+				"categories": "Danh mục",
+				"streams": "Luồng phát",
+				"recommended": "Đề xuất"
+			},
+			"recommended": {
+				"heading": "Đề xuất"
+			}
 		}
 	},
 	"auth": {

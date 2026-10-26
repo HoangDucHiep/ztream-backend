@@ -32,10 +32,10 @@ export function ChannelAvatar({ size, channel, isLive }: ChannelAvatarProps) {
 				)}
 			>
 				<AvatarImage
-					src={getMediaSource(channel.avatar!)}
+					src={getMediaSource(channel?.avatar)}
 					className="object-cover"
 				/>
-				<AvatarFallback>{channel.username.charAt(0)}</AvatarFallback>
+				<AvatarFallback>{channel?.username.charAt(0)}</AvatarFallback>
 			</Avatar>
 		</div>
 	);

@@ -10,7 +10,9 @@ import { useTranslations } from "next-intl";
 import { Fragment } from "react";
 
 export function NotificationsList() {
-	const t = useTranslations("layout.headerMenu.profileMenu.notifications");
+	const t = useTranslations(
+		"layout.header.headerMenu.profileMenu.notifications",
+	);
 
 	const { refetch } = useFindNotificationsUnreadCountQuery();
 

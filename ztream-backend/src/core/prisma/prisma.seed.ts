@@ -8,7 +8,7 @@ import { STREAM_TITLES } from './data/streams.data';
 const prisma = new PrismaClient({
   transactionOptions: {
     maxWait: 10000,
-    timeout: 20000,
+    timeout: 4000000,
     isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
   },
 });
