@@ -3,9 +3,16 @@
 import { useSidebar } from "@/hooks/useSidebar";
 import { cn } from "@/utils/tw-merge";
 import { SidebarHeader } from "./SidebarHeader";
+import { usePathname } from "next/navigation";
+import { DashboardNav } from "./DashboardNav";
+import { UserNav } from "./UserNav";
 
 export function Sidebar() {
 	const { isCollapsed } = useSidebar();
+
+	const pathName = usePathname();
+
+	const isDashboardPage = pathName.includes("/dashboard");
 
 	return (
 		<aside
@@ -15,6 +22,7 @@ export function Sidebar() {
 			)}
 		>
 			<SidebarHeader />
+			{isDashboardPage ? <DashboardNav /> : <UserNav />}
 		</aside>
 	);
 }

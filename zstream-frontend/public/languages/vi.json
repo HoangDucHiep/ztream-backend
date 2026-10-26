@@ -108,5 +108,10 @@
 			"successMessage": "Mật khẩu đã được thay đổi thành công",
 			"errorMessage": "Có lỗi xảy ra khi đặt mật khẩu mới"
 		}
+	},
+	"components": {
+		"liveBadge": {
+			"text": "LIVE"
+		}
 	}
 }
