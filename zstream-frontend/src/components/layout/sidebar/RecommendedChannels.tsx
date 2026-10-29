@@ -6,7 +6,7 @@ import { useFindRecommendedChannelsQuery } from "@/graphql/generated/output";
 
 import { useSidebar } from "@/hooks/useSidebar";
 import { Separator } from "@/components/ui/common/Separator";
-import { ChannelItem } from "./ChannelItem";
+import { ChannelItem, ChannelItemSkeleton } from "./ChannelItem";
 
 export function RecommendedChannels() {
 	const t = useTranslations("layout.sidebar.recommended");
@@ -28,13 +28,13 @@ export function RecommendedChannels() {
 				</h2>
 			)}
 
-			{isLoadingRecommended ? (
-				<div>Loading...</div>
-			) : (
-				channels.map((channel, index) => (
-					<ChannelItem key={index} channel={channel} />
-				))
-			)}
+			{isLoadingRecommended
+				? Array.from({ length: 7 }).map((_, index) => (
+						<ChannelItemSkeleton key={index} />
+					))
+				: channels.map((channel, index) => (
+						<ChannelItem key={index} channel={channel} />
+					))}
 		</div>
 	);
 }
