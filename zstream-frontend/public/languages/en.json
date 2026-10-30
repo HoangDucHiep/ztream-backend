@@ -118,12 +118,35 @@
 				"appearance": "Appearance",
 				"notifications": "Notifications",
 				"sessions": "Sessions"
+			},
+			"profile": {
+				"header": {
+					"heading": "Profile",
+					"description": "Configure your profile, update your avatar, change personal information and add links to social networks to make your page more attractive to other users."
+				},
+				"avatar": {
+					"heading": "Profile image",
+					"updateButton": "Update profile image",
+					"confirmModal": {
+						"heading": "Delete avatar",
+						"message": "Are you sure you want to delete your profile image? This action cannot be undone."
+					},
+					"info": "Supported formats: JPG, JPEG, PNG, WEBP or GIF. Max size: 10 MB.",
+					"successUpdateMessage": "Profile image successfully updated",
+					"errorUpdateMessage": "Error updating profile image",
+					"successRemoveMessage": "Profile image successfully deleted",
+					"errorRemoveMessage": "Error deleting profile image"
+				}
 			}
 		}
 	},
 	"components": {
 		"liveBadge": {
 			"text": "LIVE"
+		},
+		"confirmModal": {
+			"cancel": "Cancel",
+			"continue": "Continue"
 		}
 	}
 }

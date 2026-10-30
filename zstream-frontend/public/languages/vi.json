@@ -119,12 +119,35 @@
 				"appearance": "Giao diện",
 				"notifications": "Thông báo",
 				"sessions": "Phiên đăng nhập"
+			},
+			"profile": {
+				"header": {
+					"heading": "Hồ sơ",
+					"description": "Định cấu hình hồ sơ của bạn, cập nhật ảnh đại diện, thay đổi thông tin cá nhân và thêm liên kết mạng xã hội để làm cho trang của bạn hấp dẫn hơn với người dùng khác."
+				},
+				"avatar": {
+					"heading": "Ảnh hồ sơ",
+					"updateButton": "Cập nhật ảnh hồ sơ",
+					"confirmModal": {
+						"heading": "Xóa ảnh đại diện",
+						"message": "Bạn có chắc chắn muốn xóa ảnh hồ sơ của mình không? Hành động này không thể hoàn tác."
+					},
+					"info": "Các định dạng được hỗ trợ: JPG, JPEG, PNG, WEBP hoặc GIF. Kích thước tối đa: 10 MB.",
+					"successUpdateMessage": "Cập nhật ảnh hồ sơ thành công",
+					"errorUpdateMessage": "Lỗi khi cập nhật ảnh hồ sơ",
+					"successRemoveMessage": "Đã xóa ảnh hồ sơ thành công",
+					"errorRemoveMessage": "Lỗi khi xóa ảnh hồ sơ"
+				}
 			}
 		}
 	},
 	"components": {
 		"liveBadge": {
 			"text": "LIVE"
+		},
+		"confirmModal": {
+			"cancel": "Hủy",
+			"continue": "Tiếp tục"
 		}
 	}
 }

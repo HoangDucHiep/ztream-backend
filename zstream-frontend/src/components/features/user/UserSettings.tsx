@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/common/Tabs";
 import { Heading } from "@/components/ui/elements/Heading";
 import { useTranslations } from "next-intl";
+import { ChangeAvatarForm } from "./profile/ChangeAvatarForm";
 
 export function UserSettings() {
 	const t = useTranslations("dashboard.settings");
@@ -35,7 +36,15 @@ export function UserSettings() {
 						{t("header.sessions")}
 					</TabsTrigger>
 				</TabsList>
-				<TabsContent value="profile">Profile</TabsContent>
+				<TabsContent value="profile">
+					<div className="mt-5 space-y-6">
+						<Heading
+							title={t("profile.header.heading")}
+							description={t("profile.header.description")}
+						/>
+						<ChangeAvatarForm />
+					</div>
+				</TabsContent>
 				<TabsContent value="account">Account</TabsContent>
 				<TabsContent value="appearance">Appearance</TabsContent>
 				<TabsContent value="notifications">Notifications</TabsContent>

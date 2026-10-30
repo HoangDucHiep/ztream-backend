@@ -29,7 +29,7 @@ export class StorageService {
   public async upload(buffer: Buffer, key: string, mimeType: string) {
     const command = new PutObjectCommand({
       Bucket: this.bucket,
-      Key: key,
+      Key: this.normalizeKey(key),
       Body: buffer,
       ContentType: mimeType,
     });
@@ -45,7 +45,7 @@ export class StorageService {
   public async remove(key: string) {
     const command = new DeleteObjectCommand({
       Bucket: this.bucket,
-      Key: key,
+      Key: this.normalizeKey(key),
     });
 
     try {
@@ -54,5 +54,9 @@ export class StorageService {
       console.error('Error deleting file from S3:', error);
       throw new Error('Failed to delete file');
     }
+  }
+
+  private normalizeKey(key: string) {
+    return key.replace(/^\/+/, '');
   }
 }

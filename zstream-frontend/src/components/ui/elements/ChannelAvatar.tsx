@@ -10,6 +10,7 @@ const avatarSizes = cva("", {
 			sm: "size-7",
 			default: "size-9",
 			lg: "size-14",
+			xl: "size-32",
 		},
 	},
 	defaultVariants: {
@@ -35,7 +36,9 @@ export function ChannelAvatar({ size, channel, isLive }: ChannelAvatarProps) {
 					src={getMediaSource(channel?.avatar)}
 					className="object-cover"
 				/>
-				<AvatarFallback>{channel?.username.charAt(0)}</AvatarFallback>
+				<AvatarFallback className={cn(size === "xl" && "text-xl")}>
+					{channel?.username.charAt(0)}
+				</AvatarFallback>
 			</Avatar>
 		</div>
 	);
