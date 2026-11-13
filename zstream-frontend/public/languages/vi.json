@@ -137,6 +137,21 @@
 					"errorUpdateMessage": "Lỗi khi cập nhật ảnh hồ sơ",
 					"successRemoveMessage": "Đã xóa ảnh hồ sơ thành công",
 					"errorRemoveMessage": "Lỗi khi xóa ảnh hồ sơ"
+				},
+				"info": {
+					"heading": "Cài đặt hồ sơ",
+					"usernameLabel": "Tên người dùng",
+					"usernamePlaceholder": "johndoe",
+					"usernameDescription": "Những người dùng khác sẽ biết bạn qua tên này.",
+					"displayNameLabel": "Tên hiển thị",
+					"displayNamePlaceholder": "John Doe",
+					"displayNameDescription": "Bạn có thể tùy ý viết hoa tên người dùng theo ý muốn.",
+					"bioLabel": "Giới thiệu bản thân",
+					"bioPlaceholder": "Tôi thích lập trình",
+					"bioDescription": "Thông tin giới thiệu bản thân không được vượt quá 300 ký tự.",
+					"submitButton": "Lưu thay đổi",
+					"successMessage": "Hồ sơ đã được cập nhật thành công",
+					"errorMessage": "Có lỗi khi cập nhật hồ sơ"
 				}
 			}
 		}

@@ -136,6 +136,21 @@
 					"errorUpdateMessage": "Error updating profile image",
 					"successRemoveMessage": "Profile image successfully deleted",
 					"errorRemoveMessage": "Error deleting profile image"
+				},
+				"info": {
+					"heading": "Profile Settings",
+					"usernameLabel": "Username",
+					"usernamePlaceholder": "johndoe",
+					"usernameDescription": "Other users will know you by this name.",
+					"displayNameLabel": "Display Name",
+					"displayNamePlaceholder": "John Doe",
+					"displayNameDescription": "Use capitalization in your username as you prefer.",
+					"bioLabel": "About Me",
+					"bioPlaceholder": "I love programming",
+					"bioDescription": "The about me information must not exceed 300 characters.",
+					"submitButton": "Save Changes",
+					"successMessage": "Profile updated successfully",
+					"errorMessage": "Error updating profile"
 				}
 			}
 		}
