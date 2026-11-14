@@ -151,6 +151,30 @@
 					"submitButton": "Save Changes",
 					"successMessage": "Profile updated successfully",
 					"errorMessage": "Error updating profile"
+				},
+				"socialLinks": {
+					"createForm": {
+						"heading": "Social Links",
+						"titleLabel": "Link Name",
+						"titlePlaceholder": "YouTube",
+						"titleDescription": "Link text",
+						"urlLabel": "Link URL",
+						"urlPlaceholder": "https://github.com/TeaCoder52",
+						"urlDescription": "Where does this link lead? Enter the full URL, for example https://github.com/TeaCoder52",
+						"submitButton": "Add",
+						"successMessage": "Social link successfully added",
+						"errorMessage": "Error adding social link"
+					},
+					"editForm": {
+						"cancelButton": "Cancel",
+						"submitButton": "Save",
+						"successUpdateMessage": "Social link successfully updated",
+						"errorUpdateMessage": "Error updating social link",
+						"successRemoveMessage": "Social link successfully removed",
+						"errorRemoveMessage": "Error removing social link"
+					},
+					"successReorderMessage": "Social links order successfully changed",
+					"errorReorderMessage": "Error changing social links order"
 				}
 			}
 		}

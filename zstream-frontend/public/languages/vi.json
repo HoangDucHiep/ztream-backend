@@ -152,6 +152,30 @@
 					"submitButton": "Lưu thay đổi",
 					"successMessage": "Hồ sơ đã được cập nhật thành công",
 					"errorMessage": "Có lỗi khi cập nhật hồ sơ"
+				},
+				"socialLinks": {
+					"createForm": {
+						"heading": "Liên kết mạng xã hội",
+						"titleLabel": "Tên liên kết",
+						"titlePlaceholder": "YouTube",
+						"titleDescription": "Văn bản liên kết",
+						"urlLabel": "URL liên kết",
+						"urlPlaceholder": "https://github.com/TeaCoder52",
+						"urlDescription": "Liên kết này dẫn đến đâu? Nhập URL đầy đủ, ví dụ: https://github.com/TeaCoder52",
+						"submitButton": "Thêm",
+						"successMessage": "Đã thêm liên kết mạng xã hội thành công",
+						"errorMessage": "Lỗi khi thêm liên kết mạng xã hội"
+					},
+					"editForm": {
+						"cancelButton": "Hủy",
+						"submitButton": "Lưu",
+						"successUpdateMessage": "Đã cập nhật liên kết mạng xã hội thành công",
+						"errorUpdateMessage": "Lỗi khi cập nhật liên kết mạng xã hội",
+						"successRemoveMessage": "Đã xóa liên kết mạng xã hội thành công",
+						"errorRemoveMessage": "Lỗi khi xóa liên kết mạng xã hội"
+					},
+					"successReorderMessage": "Đã thay đổi thứ tự các liên kết mạng xã hội thành công",
+					"errorReorderMessage": "Lỗi khi thay đổi thứ tự các liên kết mạng xã hội"
 				}
 			}
 		}
