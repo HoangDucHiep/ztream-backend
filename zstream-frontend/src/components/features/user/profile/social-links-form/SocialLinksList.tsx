@@ -1,7 +1,6 @@
 import { Separator } from "@/components/ui/common/Separator";
 import {
 	useFindSocialLinksQuery,
-	useRemoveSocialLinkMutation,
 	useReorderSocialLinksMutation,
 } from "@/graphql/generated/output";
 import {
