@@ -25,6 +25,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { SocialLinksList } from "./SocialLinksList";
 
 export function SocialLinksForm() {
 	const t = useTranslations(
@@ -118,6 +119,7 @@ export function SocialLinksForm() {
 					</div>
 				</form>
 			</Form>
+			<SocialLinksList />
 		</FormWrapper>
 	);
 }

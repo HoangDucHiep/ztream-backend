@@ -77,8 +77,8 @@ export class ProfileResolver {
   }
 
   @Authorization()
-  @Mutation(() => Boolean, { name: 'reorderSocialLink' })
-  public async reorderSocialLink(@Args('id') id: string) {
-    return this.profileService.reorderSocialLink(id);
+  @Mutation(() => Boolean, { name: 'removeSocialLink' })
+  public async removeSocialLink(@Args('id') id: string) {
+    return this.profileService.removeSocialLink(id);
   }
 }
